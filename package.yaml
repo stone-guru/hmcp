@@ -1,0 +1,84 @@
+name:                hmcp
+version:             0.1.0.0
+github:              "yourname/hmcp"
+license:             MIT
+author:              "Author name here"
+maintainer:          "example@example.com"
+copyright:           "2025 Author name here"
+
+extra-source-files:
+- README.md
+
+synopsis:            Haskell implementation of Model Context Protocol
+category:            Network, Protocol, AI
+
+description:         Please see the README on GitHub at <https://github.com/yourname/hmcp#readme>
+
+dependencies:
+- base >= 4.7 && < 5
+- aeson
+- bytestring
+- text
+- containers
+- mtl
+- transformers
+- stm
+- async
+- time
+- time-locale-compat
+- servant
+- servant-server
+- wai
+- warp
+- stm-containers
+- vector
+- unordered-containers
+- scientific
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+library:
+  source-dirs: src
+
+executables:
+  hmcp-stdio:
+    main:                StdioMain.hs
+    source-dirs:         app
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - hmcp
+
+  hmcp-http:
+    main:                Main.hs
+    source-dirs:         app-http
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - hmcp
+
+tests:
+  hmcp-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - hmcp
+    - hspec
+    - hspec-aeson

@@ -1,0 +1,42 @@
+# Stack
+.stack-work/
+*.stack-work/
+
+# GHC
+*.hi
+*.o
+*.p_o
+*.p_hi
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+
+# Build artifacts
+dist/
+build/
+*.cabal
+cabal.config
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+
+# Logs
+*.log
